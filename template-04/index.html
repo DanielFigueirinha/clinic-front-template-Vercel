@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<!-- ── Loading ─────────────────────────────────────────────── -->
+<div id="site-loading">
+  <div class="loader-dot">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ── Error ───────────────────────────────────────────────── -->
+<div id="site-error" class="hidden">
+  <h2>Ops, algo deu errado</h2>
+  <p>Não foi possível carregar os dados da clínica. Tente novamente em instantes.</p>
+</div>
+
+<!-- ── Conteúdo principal ──────────────────────────────────── -->
+<div id="site-content" class="hidden">
+
+  <!-- Topbar -->
+  <div id="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <span class="topbar-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span id="topbar-phone">(11) 3045-7890</span>
+        </span>
+        <span class="topbar-item topbar-email-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span id="topbar-email">contato@instituto.com.br</span>
+        </span>
+        <span class="topbar-item topbar-hours-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <span id="topbar-hours">Seg–Sex 07h–18h</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <div class="logo-wrap">
+          <img id="logo-img" src="" alt="" class="hidden">
+          <span id="logo-text" data-site="site_name">Clínica</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Menu principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#medicos">Médicos</a>
+          <a href="#depoimentos">Avaliações</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="header-cta">
+          <span class="header-phone">
+            📞 <span data-site="phone"></span>
+          </span>
+          <a href="#agendamento" class="btn-book">Agendar consulta</a>
+        </div>
+
+        <button class="burger" id="burger-btn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav id="nav-mobile" aria-label="Menu mobile">
+    <a href="#sobre">Sobre</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#medicos">Médicos</a>
+    <a href="#depoimentos">Avaliações</a>
+    <a href="#agendamento">Agendar</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-left">
+          <div class="hero-supertag" data-site="tagline">Cardiologia de referência</div>
+
+          <h1 class="hero-title" data-animate="left">
+            <span data-site="hero_title">Seu coração merece o melhor cuidado</span>
+          </h1>
+
+          <p class="hero-sub" data-animate="left" data-delay="2" data-site="hero_subtitle">
+            Diagnóstico cardiovascular preciso com tecnologia de ponta.
+          </p>
+
+          <div class="hero-actions" data-animate="left" data-delay="3">
+            <a href="#agendamento" class="btn-primary-hero">
+              <span data-site="hero_cta">Agendar consulta</span>
+              <span>→</span>
+            </a>
+            <a href="#sobre" class="btn-secondary-hero">
+              Conhecer o instituto
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-right" data-animate="right" data-delay="1">
+          <div class="hero-photo-frame">
+            <img id="banner-img"
+                 src="assets/images/placeholder-hero.svg"
+                 alt="Foto do instituto">
+
+            <!-- Floating trust cards -->
+            <div class="trust-card trust-card--rating" data-animate="" data-delay="4">
+              <div class="trust-card-icon">⭐</div>
+              <div>
+                <div class="trust-card-label">Avaliação Google</div>
+                <div class="trust-card-value">
+                  4.9 <span class="stars">★★★★★</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trust-card trust-card--experience" data-animate="" data-delay="5">
+              <div class="trust-card-icon">🏥</div>
+              <div>
+                <div class="trust-card-label">De experiência</div>
+                <div class="trust-card-value" id="hero-founded">18 anos</div>
+              </div>
+            </div>
+
+            <div class="trust-card trust-card--patients" data-animate="" data-delay="4">
+              <div class="trust-card-icon">👥</div>
+              <div>
+                <div class="trust-card-label">Pacientes atendidos</div>
+                <div class="trust-card-value">+15.000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Strip ────────────────────────────────────────── -->
+  <section id="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-animate="">
+          <div class="stat-number" id="stats-years">18<span>+</span></div>
+          <div class="stat-label">Anos de experiência</div>
+        </div>
+        <div class="stat-item" data-animate="" data-delay="1">
+          <div class="stat-number">15<span>k+</span></div>
+          <div class="stat-label">Pacientes atendidos</div>
+        </div>
+        <div class="stat-item" data-animate="" data-delay="2">
+          <div class="stat-number">4.9<span>/5</span></div>
+          <div class="stat-label">Média de avaliações</div>
+        </div>
+        <div class="stat-item" data-animate="" data-delay="3">
+          <div class="stat-number">4<span>+</span></div>
+          <div class="stat-label">Especialistas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Convênios ──────────────────────────────────────────── -->
+  <section id="convenios">
+    <div class="container">
+      <div class="convenios-inner" data-animate="">
+        <div class="tag">Convênios</div>
+        <h2 class="section-title">Convênios aceitos</h2>
+        <div class="convenios-strip">
+          <span class="convenio-pill">Unimed</span>
+          <span class="convenio-pill">Amil</span>
+          <span class="convenio-pill">Bradesco Saúde</span>
+          <span class="convenio-pill">SulAmérica</span>
+          <span class="convenio-pill">Porto Seguro Saúde</span>
+          <span class="convenio-pill">Hapvida</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sobre ──────────────────────────────────────────────── -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+
+        <div class="sobre-left" data-animate="left">
+          <div class="tag">Sobre o instituto</div>
+          <h2 class="section-title" data-site="site_name">Instituto</h2>
+          <p class="sobre-text" data-site="about_text">
+            Texto sobre o instituto.
+          </p>
+          <div class="sobre-badges">
+            <span class="badge-item">Medicina baseada em evidências</span>
+            <span class="badge-item">Equipe especializada</span>
+            <span class="badge-item">Atendimento humanizado</span>
+            <span class="badge-item">Tecnologia de ponta</span>
+          </div>
+        </div>
+
+        <div class="sobre-right" data-animate="right">
+          <ul class="credential-list">
+            <li class="credential-item">
+              <span class="credential-number">01</span>
+              <div class="credential-body">
+                <div class="credential-title">Diagnóstico cardiovascular completo</div>
+                <div class="credential-desc">Ecocardiografia, teste ergométrico, holter, MAPA e hemodinâmica para diagnósticos precisos e ágeis.</div>
+              </div>
+            </li>
+            <li class="credential-item">
+              <span class="credential-number">02</span>
+              <div class="credential-body">
+                <div class="credential-title">Equipe com formação de excelência</div>
+                <div class="credential-desc">Especialistas formados pelo InCor, HCor, FMUSP e UNIFESP com fellowships internacionais e titulação pela SBC.</div>
+              </div>
+            </li>
+            <li class="credential-item">
+              <span class="credential-number">03</span>
+              <div class="credential-body">
+                <div class="credential-title">Protocolos clínicos atualizados</div>
+                <div class="credential-desc">Seguimos as diretrizes mais recentes da Sociedade Brasileira de Cardiologia e das sociedades internacionais.</div>
+              </div>
+            </li>
+            <li class="credential-item">
+              <span class="credential-number">04</span>
+              <div class="credential-body">
+                <div class="credential-title">Infraestrutura moderna e segura</div>
+                <div class="credential-desc">Ambiente clínico equipado com tecnologia de ponta, garantindo conforto, agilidade e precisão nos exames.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Especialidades ─────────────────────────────────────── -->
+  <section id="especialidades">
+    <div class="container">
+      <div class="especialidades-header">
+        <div data-animate="left">
+          <div class="tag">Especialidades</div>
+          <h2 class="section-title">O que tratamos</h2>
+        </div>
+        <p class="section-sub" data-animate="right" data-delay="1">
+          Nossa equipe cobre as principais especialidades da cardiologia,
+          com foco em diagnóstico preciso e acompanhamento contínuo.
+        </p>
+      </div>
+      <div id="especialidades-grid" data-animate="" data-delay="2">
+        <!-- Populado pelo JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Médicos ────────────────────────────────────────────── -->
+  <section id="medicos">
+    <div class="container">
+      <div class="medicos-header" data-animate="">
+        <div class="tag">Corpo clínico</div>
+        <h2 class="section-title">Conheça nossos especialistas</h2>
+        <p class="section-sub">Cardiologistas qualificados, registrados e comprometidos com a sua saúde cardiovascular.</p>
+      </div>
+      <div id="medicos-grid" data-animate="" data-delay="2">
+        <!-- Populado pelo JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Depoimentos ────────────────────────────────────────── -->
+  <section id="depoimentos">
+    <div class="container">
+      <div class="depoimentos-header">
+        <div data-animate="left">
+          <div class="tag">Avaliações</div>
+          <h2 class="section-title">O que dizem nossos pacientes</h2>
+        </div>
+        <div class="depoimentos-rating" data-animate="right">
+          <div class="depoimentos-rating-stars">★★★★★</div>
+          <div class="depoimentos-rating-number">4.9</div>
+          <div class="depoimentos-rating-label">baseado em avaliações Google</div>
+        </div>
+      </div>
+      <div class="depoimentos-grid">
+        <!-- Populado pelo JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────────────────── -->
+  <section id="faq">
+    <div class="container">
+      <div class="faq-header" data-animate="left">
+        <div class="tag">Dúvidas</div>
+        <h2 class="section-title">Perguntas frequentes</h2>
+      </div>
+      <div class="faq-list" data-animate="" data-delay="1">
+        <details class="faq-item">
+          <summary>Como agendar uma consulta?</summary>
+          <p>Você pode agendar pelo formulário neste site, pelo WhatsApp ou ligando diretamente para nossa recepção. Nossa equipe entrará em contato em até 24 horas úteis para confirmar o horário.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quais convênios são aceitos?</summary>
+          <p>Aceitamos Unimed, Amil, Bradesco Saúde, SulAmérica, Porto Seguro Saúde e Hapvida. Também realizamos atendimentos particulares. Entre em contato para verificar cobertura específica do seu plano.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Preciso de encaminhamento para consultar com um cardiologista?</summary>
+          <p>Não é obrigatório. Você pode agendar diretamente conosco. Caso seu plano de saúde exija encaminhamento, orientamos sobre o processo para garantir cobertura integral.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quais exames são realizados no instituto?</summary>
+          <p>Realizamos ecocardiografia, teste ergométrico, holter 24h, MAPA, eletrocardiograma e procedimentos de hemodinâmica como cateterismo e angioplastia coronária.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como devo me preparar para a consulta?</summary>
+          <p>Traga exames anteriores e lista de medicamentos em uso. Para alguns exames específicos pode haver preparo adicional — nossa equipe orientará no momento do agendamento.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Agendamento ────────────────────────────────────────── -->
+  <section id="agendamento">
+    <div class="container">
+      <div class="agendamento-inner">
+
+        <div class="agendamento-left" data-animate="left">
+          <div class="tag">Agendamento</div>
+          <h2 class="section-title">Agende sua consulta</h2>
+          <p class="section-sub">
+            Preencha o formulário e entraremos em contato para confirmar
+            o melhor horário para você.
+          </p>
+          <div class="agendamento-perks">
+            <div class="perk-item">
+              <div class="perk-icon">⏰</div>
+              Retorno em até 24 horas úteis
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon">📋</div>
+              Consulta com anamnese completa
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon">💬</div>
+              Atendimento por WhatsApp disponível
+            </div>
+          </div>
+        </div>
+
+        <div class="form-wrap" data-animate="right" data-delay="1">
+          <div id="form-success" class="hidden">
+            <h3>✓ Solicitação enviada!</h3>
+            <p>Entraremos em contato em breve para confirmar seu horário.</p>
+          </div>
+          <form id="agendamento-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="form-name">Nome completo</label>
+                <input type="text" id="form-name" name="name" placeholder="Seu nome" required>
+              </div>
+              <div class="field">
+                <label for="form-phone">Telefone</label>
+                <input type="tel" id="form-phone" name="phone" placeholder="(00) 00000-0000" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="form-email">E-mail</label>
+              <input type="email" id="form-email" name="email" placeholder="seu@email.com">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="form-specialty">Especialidade</label>
+                <select id="form-specialty" name="specialty">
+                  <option value="">Selecione</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="form-doctor">Médico (opcional)</label>
+                <select id="form-doctor" name="doctor_id">
+                  <option value="">Qualquer médico</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="form-message">Motivo da consulta</label>
+              <textarea id="form-message" name="message" placeholder="Descreva brevemente o motivo da consulta ou seus principais sintomas…"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+              Enviar solicitação →
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Galeria ────────────────────────────────────────────── -->
+  <section id="galeria" class="hidden">
+    <div class="container">
+      <div class="tag">Galeria</div>
+      <h2 class="section-title" style="margin-bottom:2rem" data-animate="">Nossa estrutura</h2>
+      <div id="galeria-grid">
+        <!-- Populado pelo JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contato ────────────────────────────────────────────── -->
+  <section id="contato">
+    <div class="container">
+      <div class="contato-inner">
+
+        <div class="contato-info" data-animate="left">
+          <div>
+            <div class="tag">Contato</div>
+            <h2 class="section-title">Fale conosco</h2>
+          </div>
+
+          <div class="info-block">
+            <div class="info-label">Telefone</div>
+            <div class="info-value">
+              <a data-site="phone" href="tel:+55"></a>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="info-label">E-mail</div>
+            <div class="info-value">
+              <a data-site="email" href="mailto:"></a>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="info-label">Endereço</div>
+            <div class="info-value" data-site="address"></div>
+          </div>
+
+          <div class="info-block">
+            <div class="info-label">Horário de funcionamento</div>
+            <div class="info-hours">
+              <!-- Populado pelo JS -->
+            </div>
+          </div>
+
+          <div id="social-links">
+            <!-- Populado pelo JS -->
+          </div>
+        </div>
+
+        <div data-animate="right" data-delay="1">
+          <div id="maps-container">
+            <!-- Mapa injetado pelo JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────── -->
+  <footer id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand -->
+        <div class="footer-col footer-col-brand">
+          <div class="footer-brand" id="footer-name" data-site="site_name">Instituto</div>
+          <p class="footer-tagline" id="footer-tagline" data-site="tagline"></p>
+          <div id="footer-social">
+            <!-- Redes sociais injetadas pelo JS -->
+          </div>
+        </div>
+
+        <!-- Col 2: Links -->
+        <div class="footer-col">
+          <div class="footer-col-title">Links</div>
+          <nav class="footer-links">
+            <a href="#sobre">Sobre nós</a>
+            <a href="#especialidades">Especialidades</a>
+            <a href="#medicos">Médicos</a>
+            <a href="#depoimentos">Avaliações</a>
+            <a href="#agendamento">Agendar consulta</a>
+            <a href="#contato">Contato</a>
+          </nav>
+        </div>
+
+        <!-- Col 3: Horários -->
+        <div class="footer-col">
+          <div class="footer-col-title">Horários</div>
+          <div class="footer-hours-list" id="footer-hours">
+            <!-- Populado pelo JS -->
+          </div>
+        </div>
+
+        <!-- Col 4: Contato -->
+        <div class="footer-col">
+          <div class="footer-col-title">Contato</div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <a id="footer-phone" href="tel:+55"></a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a id="footer-email" href="mailto:"></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">
+          © <span id="footer-year"></span> — Todos os direitos reservados
+        </span>
+        <span id="footer-cnpj"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Doctor Drawer ──────────────────────────────────────── -->
+  <div id="doctor-drawer-backdrop"></div>
+  <aside id="doctor-drawer" aria-label="Perfil do médico">
+    <div class="drawer-header">
+      <div class="drawer-doctor-meta">
+        <img id="drawer-doctor-img" src="" alt="">
+        <div>
+          <div id="drawer-doctor-name" data-doctor="name"></div>
+          <div id="drawer-specs"></div>
+        </div>
+      </div>
+      <button class="drawer-close-btn" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-bio"></p>
+
+      <div id="doctor-form-success" class="hidden">
+        <h4>✓ Solicitação enviada!</h4>
+        <p>Entraremos em contato em breve.</p>
+      </div>
+
+      <form id="doctor-form" novalidate>
+        <div class="field">
+          <label for="drawer-name">Nome completo</label>
+          <input type="text" id="drawer-name" name="name" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label for="drawer-phone">Telefone / WhatsApp</label>
+          <input type="tel" id="drawer-phone" name="phone" placeholder="(00) 00000-0000" required>
+        </div>
+        <div class="field">
+          <label for="drawer-message">Motivo da consulta</label>
+          <textarea id="drawer-message" name="message" placeholder="Descreva brevemente…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Solicitar agendamento</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ── WhatsApp Float ─────────────────────────────────────── -->
+  <a id="whatsapp-float" href="#" aria-label="WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    WhatsApp
+  </a>
+
+</div><!-- /#site-content -->
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#e8e4dd"/>
+  <rect x="300" y="180" width="200" height="200" rx="100" fill="#c8c2b8"/>
+  <rect x="240" y="400" width="320" height="80" rx="12" fill="#c8c2b8"/>
+  <text x="400" y="445" font-family="system-ui" font-size="16" fill="#8a8278" text-anchor="middle">Foto da Clínica</text>
+</svg>

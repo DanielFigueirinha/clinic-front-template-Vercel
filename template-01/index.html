@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title e meta tags preenchidos dinamicamente por site.js -->
+    <title>Carregando...</title>
+    <!-- Favicon padrão — substituído por site.js se configurado -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <!-- Google Fonts: Raleway (títulos) + Open Sans (corpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS do site — independente do sistema interno -->
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LOADING SCREEN
+     Exibida enquanto site.js carrega os dados da clínica.
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="site-loading" role="status" aria-label="Carregando...">
+    <div class="loading-logo">MedGuide</div>
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <p class="loading-text">Carregando site da clínica...</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PÁGINA DE ERRO
+     Exibida quando a clínica não é encontrada.
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="site-error" class="hidden" role="alert">
+    <div class="error-icon">🏥</div>
+    <h1>Clínica não encontrada</h1>
+    <p id="error-message">Verifique o endereço digitado ou entre em contato com o suporte.</p>
+    <a href="https://medguide.com.br" class="btn-primary" style="margin-top:1.5rem;">
+        Ir para o MedGuide
+    </a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CONTEÚDO PRINCIPAL
+     Oculto até site.js terminar de carregar e renderizar os dados.
+═══════════════════════════════════════════════════════════════════════ -->
+<div id="site-content" class="hidden">
+
+    <!-- ── Topbar ─────────────────────────────────────────────────── -->
+    <div id="site-topbar" aria-label="Informações de contato rápido">
+        <div class="container topbar-inner">
+            <span class="topbar-item topbar-phone">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.82a19.79 19.79 0 01-3.07-8.64A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+                <a href="tel:" data-site="phone" class="topbar-link"></a>
+            </span>
+            <span class="topbar-item topbar-email">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:" data-site="email" class="topbar-link"></a>
+            </span>
+            <span class="topbar-item topbar-hours">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                <span id="topbar-hours-text"></span>
+            </span>
+        </div>
+    </div>
+
+    <!-- ── Header / Navegação ─────────────────────────────────────── -->
+    <header id="site-header" role="banner">
+        <nav class="container" role="navigation" aria-label="Navegação principal">
+            <!-- Logo -->
+            <a href="#hero" class="site-logo" aria-label="Início">
+                <img id="logo-img" src="" alt="" class="hidden" width="120" height="36">
+                <span id="logo-text" class="site-logo-text" data-site="site_name"></span>
+            </a>
+
+            <!-- Links desktop -->
+            <ul class="nav-links" role="list">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#especialidades">Especialidades</a></li>
+                <li><a href="#medicos">Médicos</a></li>
+                <li><a href="#agendamento">Agendar</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <!-- CTA desktop -->
+            <a href="#agendamento" class="btn-primary nav-cta" aria-label="Ir para agendamento">
+                Agendar Consulta
+            </a>
+
+            <!-- Hamburger mobile -->
+            <button class="nav-hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-mobile">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Menu mobile drawer — fora do header para evitar conflito de layout -->
+    <nav id="nav-mobile" class="nav-mobile" aria-label="Menu mobile">
+        <a href="#sobre">Sobre</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#medicos">Médicos</a>
+        <a href="#agendamento">Agendar</a>
+        <a href="#contato">Contato</a>
+        <a href="#agendamento" class="nav-cta-mobile">Agendar Consulta</a>
+    </nav>
+
+    <!-- ── Hero ───────────────────────────────────────────────────── -->
+    <section id="hero" aria-labelledby="hero-heading">
+        <div class="container hero-inner">
+            <!-- Conteúdo texto -->
+            <div class="hero-content">
+                <!-- Hero badge com dot pulsante -->
+                <div class="hero-badge" aria-hidden="true">
+                    <span class="hero-badge-dot"></span>
+                    Agendamento online disponível
+                </div>
+                <p class="hero-tagline" data-site="tagline"></p>
+                <h1 id="hero-heading" data-site="hero_title"></h1>
+                <p class="hero-subtitle" data-site="hero_subtitle"></p>
+                <div class="hero-actions">
+                    <a href="#agendamento" class="btn-primary btn-lg" data-site="hero_cta"></a>
+                    <a href="tel:" data-site="phone" class="btn-outline btn-lg" aria-label="Ligar agora">
+                        Ligar agora
+                    </a>
+                </div>
+                <div class="hero-trust" aria-label="Diferenciais">
+                    <span class="hero-trust-item">Sem taxa de cadastro</span>
+                    <span class="hero-trust-item">Agendamento online</span>
+                    <span class="hero-trust-item">Atendimento humanizado</span>
+                </div>
+            </div>
+
+            <!-- Visual -->
+            <div class="hero-visual" data-animate="right">
+                <div class="hero-image-wrapper">
+                    <img id="hero-img" src="assets/images/placeholder-hero.svg"
+                         alt="Clínica" loading="lazy" width="480" height="360">
+                </div>
+                <!-- Card flutuante: horário -->
+                <div class="hero-card-float hero-card-float--hours" aria-hidden="true">
+                    <div class="hero-card-float-icon">🕐</div>
+                    <div>
+                        <small>Horário de Atendimento</small>
+                        <p data-site="business_hours"></p>
+                    </div>
+                </div>
+                <!-- Card flutuante: pacientes -->
+                <div class="hero-card-float hero-card-float--patients" aria-hidden="true">
+                    <div class="hero-card-float-check">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
+                    </div>
+                    <div>
+                        <small>Pacientes atendidos</small>
+                        <p>Mais de <strong id="stat-pacientes-hero">--</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Stats Bar ──────────────────────────────────────────────── -->
+    <section id="stats-bar" aria-label="Números da clínica" data-animate="">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <strong id="stat-ano">--</strong>
+                    <span>Anos de experiência</span>
+                </div>
+                <div class="stat-item">
+                    <strong id="stat-medicos">--</strong>
+                    <span>Especialistas</span>
+                </div>
+                <div class="stat-item">
+                    <strong id="stat-especialidades">--</strong>
+                    <span>Especialidades</span>
+                </div>
+                <div class="stat-item">
+                    <strong>24h</strong>
+                    <span>Agendamento online</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Sobre a Clínica ────────────────────────────────────────── -->
+    <section id="sobre" aria-labelledby="sobre-heading">
+        <div class="container">
+            <div class="sobre-grid">
+                <!-- Conteúdo -->
+                <div class="sobre-content" data-animate="left">
+                    <span class="section-label">Sobre Nós</span>
+                    <h2 id="sobre-heading" data-site="site_name"></h2>
+                    <p data-site="about_text"></p>
+                    <p class="sobre-missao">
+                        <strong>Nossa missão: </strong>
+                        <span data-site="mission"></span>
+                    </p>
+                    <a href="#agendamento" class="btn-primary">Agendar consulta</a>
+                </div>
+                <!-- Visual -->
+                <div class="sobre-visual" data-animate="right">
+                    <div class="sobre-img-wrapper">
+                        <img id="banner-img" src="assets/images/placeholder-hero.svg"
+                             alt="Clínica" loading="lazy" width="480" height="360">
+                    </div>
+                    <div class="sobre-card-float" aria-hidden="true">
+                        <strong>Desde <span data-site="founded_year"></span></strong>
+                        <span>cuidando de você</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Especialidades ─────────────────────────────────────────── -->
+    <section id="especialidades" aria-labelledby="especialidades-heading">
+        <div class="container">
+            <div class="section-header" data-animate="">
+                <span class="section-label">O que oferecemos</span>
+                <h2 id="especialidades-heading">Nossas Especialidades</h2>
+            </div>
+            <!-- Abas de especialidades — geradas dinamicamente por site.js -->
+            <div class="especialidades-tabs" role="tablist" aria-label="Especialidades"></div>
+            <!-- Container do conteúdo das abas — preenchido por site.js -->
+            <div id="especialidades-grid" class="especialidades-tab-content" role="tabpanel"></div>
+        </div>
+    </section>
+
+    <!-- ── Médicos ────────────────────────────────────────────────── -->
+    <section id="medicos" aria-labelledby="medicos-heading">
+        <div class="container">
+            <div class="section-header" data-animate="">
+                <span class="section-label">Nossa Equipe</span>
+                <h2 id="medicos-heading">Conheça Nossos Especialistas</h2>
+            </div>
+            <!-- Preenchido dinamicamente por site.js -->
+            <div id="medicos-grid" class="medicos-grid" role="list"></div>
+        </div>
+    </section>
+
+    <!-- ── Depoimentos ────────────────────────────────────────────── -->
+    <section id="depoimentos" aria-labelledby="depoimentos-heading">
+        <div class="container">
+            <div class="section-header" data-animate="">
+                <span class="section-label">O que dizem nossos pacientes</span>
+                <h2 id="depoimentos-heading">Depoimentos</h2>
+            </div>
+            <div class="depoimentos-grid">
+                <!-- Depoimento 1 -->
+                <div class="depoimento-card" data-animate="" data-delay="1">
+                    <div class="depoimento-stars" aria-label="5 estrelas">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <blockquote>
+                        <p>"Fui atendida com muita atenção e carinho. O médico explicou tudo com clareza e me senti completamente segura. Recomendo a todos que buscam um atendimento de qualidade e humanizado."</p>
+                    </blockquote>
+                    <div class="depoimento-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&q=80"
+                             alt="Maria Aparecida S." width="48" height="48" loading="lazy">
+                        <div>
+                            <strong>Maria Aparecida S.</strong>
+                            <span>Paciente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="depoimento-card" data-animate="" data-delay="2">
+                    <div class="depoimento-stars" aria-label="5 estrelas">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <blockquote>
+                        <p>"O agendamento online foi muito simples e rápido. No dia da consulta, fui recebido pontualmente. A estrutura é moderna e a equipe toda é extremamente profissional. Voltarei com certeza."</p>
+                    </blockquote>
+                    <div class="depoimento-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&q=80"
+                             alt="Roberto Lima" width="48" height="48" loading="lazy">
+                        <div>
+                            <strong>Roberto Lima</strong>
+                            <span>Paciente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="depoimento-card" data-animate="" data-delay="3">
+                    <div class="depoimento-stars" aria-label="5 estrelas">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <blockquote>
+                        <p>"Trago minha família inteira aqui há anos. A equipe médica é competente, os diagnósticos precisos e o tratamento sempre muito cuidadoso. Uma clínica que realmente se importa com os pacientes."</p>
+                    </blockquote>
+                    <div class="depoimento-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&q=80"
+                             alt="Fernanda Costa" width="48" height="48" loading="lazy">
+                        <div>
+                            <strong>Fernanda Costa</strong>
+                            <span>Paciente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FAQ ────────────────────────────────────────────────────── -->
+    <section id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+            <div class="section-header" data-animate="">
+                <span class="section-label">Dúvidas Frequentes</span>
+                <h2 id="faq-heading">Perguntas Frequentes</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item" data-animate="" data-delay="1">
+                    <summary>Quais convênios são aceitos?</summary>
+                    <p>Trabalhamos com os principais convênios do mercado, incluindo Unimed, Amil, Bradesco Saúde e SulAmérica. Entre em contato para confirmar a cobertura do seu plano.</p>
+                </details>
+                <details class="faq-item" data-animate="" data-delay="2">
+                    <summary>Como funciona o agendamento online?</summary>
+                    <p>Preencha o formulário nesta página com seu nome, telefone e especialidade desejada. Nossa equipe retorna em até 2 horas para confirmar data e horário.</p>
+                </details>
+                <details class="faq-item" data-animate="" data-delay="3">
+                    <summary>Há consulta para pacientes particulares?</summary>
+                    <p>Sim, atendemos pacientes particulares com valores acessíveis. Consulte nossas tabelas de preço pelo telefone ou WhatsApp.</p>
+                </details>
+                <details class="faq-item" data-animate="" data-delay="4">
+                    <summary>Qual o prazo de retorno após a consulta?</summary>
+                    <p>O prazo de retorno varia de acordo com a especialidade e o tratamento prescrito. O médico informará na própria consulta.</p>
+                </details>
+                <details class="faq-item" data-animate="" data-delay="5">
+                    <summary>Posso reagendar ou cancelar minha consulta?</summary>
+                    <p>Sim. Pedimos que cancelamentos sejam feitos com pelo menos 24 horas de antecedência pelo WhatsApp ou telefone.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Agendamento ────────────────────────────────────────────── -->
+    <section id="agendamento" class="section-highlight" aria-labelledby="agendamento-heading">
+        <div class="container">
+            <div class="agendamento-grid">
+                <!-- Informações laterais -->
+                <div class="agendamento-info" data-animate="left">
+                    <span class="section-label">Fale Conosco</span>
+                    <h2 id="agendamento-heading">Solicite seu Agendamento</h2>
+                    <p>Preencha o formulário e entraremos em contato em até 24 horas para confirmar sua consulta.</p>
+                    <ul class="agendamento-beneficios" role="list">
+                        <li>Sem taxa de cadastro</li>
+                        <li>Confirmação por WhatsApp</li>
+                        <li>Reagendamento gratuito</li>
+                    </ul>
+                    <div class="agendamento-contato-rapido">
+                        <a href="tel:" data-site="phone" class="contato-item" aria-label="Ligar para a clínica">
+                            <span class="contato-icon" aria-hidden="true">📞</span>
+                            <span data-site="phone"></span>
+                        </a>
+                        <a href="#" id="whatsapp-link" class="contato-item" target="_blank" rel="noopener noreferrer" aria-label="Fale pelo WhatsApp">
+                            <span class="contato-icon" aria-hidden="true">💬</span>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulário -->
+                <div class="agendamento-form-wrapper" data-animate="right">
+                    <!-- Mensagem de sucesso (oculta inicialmente) -->
+                    <div id="form-success" class="hidden" role="alert" aria-live="polite">
+                        <div class="success-icon" aria-hidden="true">✅</div>
+                        <h3>Solicitação enviada!</h3>
+                        <p>Em breve entraremos em contato para confirmar sua consulta.</p>
+                    </div>
+
+                    <!-- Formulário -->
+                    <form id="agendamento-form" novalidate aria-label="Formulário de agendamento">
+                        <div class="form-grid">
+                            <!-- Nome -->
+                            <div class="form-group form-full">
+                                <label for="form-name">Nome completo <span class="required" aria-hidden="true">*</span></label>
+                                <input type="text" id="form-name" name="name" class="form-control"
+                                       placeholder="Seu nome completo" required
+                                       autocomplete="name" aria-required="true">
+                            </div>
+                            <!-- Telefone -->
+                            <div class="form-group">
+                                <label for="form-phone">Telefone / WhatsApp <span class="required" aria-hidden="true">*</span></label>
+                                <input type="tel" id="form-phone" name="phone" class="form-control"
+                                       placeholder="(00) 00000-0000" required
+                                       autocomplete="tel" aria-required="true">
+                            </div>
+                            <!-- E-mail -->
+                            <div class="form-group">
+                                <label for="form-email">E-mail</label>
+                                <input type="email" id="form-email" name="email" class="form-control"
+                                       placeholder="seu@email.com"
+                                       autocomplete="email">
+                            </div>
+                            <!-- Especialidade -->
+                            <div class="form-group">
+                                <label for="form-specialty">Especialidade desejada</label>
+                                <select id="form-specialty" name="specialty" class="form-control">
+                                    <option value="">Selecionar especialidade</option>
+                                </select>
+                            </div>
+                            <!-- Médico -->
+                            <div class="form-group">
+                                <label for="form-doctor">Médico preferido</label>
+                                <select id="form-doctor" name="doctor_id" class="form-control">
+                                    <option value="">Sem preferência</option>
+                                </select>
+                            </div>
+                            <!-- Mensagem -->
+                            <div class="form-group form-full">
+                                <label for="form-message">Motivo da consulta</label>
+                                <textarea id="form-message" name="message" class="form-control"
+                                          rows="3" placeholder="Descreva brevemente o motivo ou sintomas..."></textarea>
+                            </div>
+                            <!-- Privacidade -->
+                            <div class="form-group form-full">
+                                <div class="form-check">
+                                    <input type="checkbox" id="form-privacy" name="privacy" required aria-required="true">
+                                    <label for="form-privacy">
+                                        Li e aceito a
+                                        <a href="/pages/politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">
+                                            Política de Privacidade
+                                        </a>
+                                        e autorizo o contato por telefone/WhatsApp.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-submit" aria-label="Enviar solicitação de agendamento">
+                            Solicitar Agendamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Galeria ────────────────────────────────────────────────── -->
+    <!-- Oculta por padrão; site.js exibe se gallery.length > 0 -->
+    <section id="galeria" class="hidden" aria-labelledby="galeria-heading">
+        <div class="container">
+            <div class="section-header" data-animate="">
+                <span class="section-label">Nossa Clínica</span>
+                <h2 id="galeria-heading">Conheça nosso espaço</h2>
+            </div>
+            <div id="galeria-grid" class="galeria-grid" role="list"></div>
+        </div>
+    </section>
+
+    <!-- Lightbox simples -->
+    <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Visualizar foto">
+        <button id="lightbox-close" aria-label="Fechar foto">✕</button>
+        <img id="lightbox-img" src="" alt="Foto da clínica">
+    </div>
+
+    <!-- ── Contato e Localização ──────────────────────────────────── -->
+    <section id="contato" aria-labelledby="contato-heading">
+        <div class="container">
+            <div class="section-header" data-animate="">
+                <span class="section-label">Onde Estamos</span>
+                <h2 id="contato-heading">Contato e Localização</h2>
+            </div>
+            <div class="contato-grid">
+                <!-- Informações de contato -->
+                <div class="contato-info" data-animate="left">
+                    <div class="contato-item-block">
+                        <h3>Endereço</h3>
+                        <p data-site="address"></p>
+                    </div>
+                    <div class="contato-item-block">
+                        <h3>Horários de Atendimento</h3>
+                        <p data-site="business_hours"></p>
+                    </div>
+                    <div class="contato-item-block">
+                        <h3>Telefone</h3>
+                        <a href="tel:" data-site="phone" aria-label="Ligar para a clínica"></a>
+                    </div>
+                    <div class="contato-item-block">
+                        <h3>E-mail</h3>
+                        <a href="mailto:" data-site="email"></a>
+                    </div>
+                    <!-- Redes sociais: preenchido por site.js apenas para redes configuradas -->
+                    <div id="social-links" class="social-links" aria-label="Redes sociais"></div>
+                </div>
+
+                <!-- Mapa -->
+                <div class="contato-mapa" data-animate="right">
+                    <!-- Preenchido por site.js: iframe do Google Maps ou placeholder -->
+                    <div id="maps-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Footer ─────────────────────────────────────────────────── -->
+    <footer id="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Marca -->
+                <div class="footer-brand">
+                    <span data-site="site_name" class="footer-name"></span>
+                    <p data-site="tagline" class="footer-tagline"></p>
+                    <p class="footer-description" id="footer-description"></p>
+                </div>
+                <!-- Col 2: Links Rápidos -->
+                <nav class="footer-links" aria-label="Links rápidos do rodapé">
+                    <h4 class="footer-col-title">Links Rápidos</h4>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#especialidades">Especialidades</a>
+                    <a href="#medicos">Médicos</a>
+                    <a href="#agendamento">Agendamento</a>
+                    <a href="#contato">Contato</a>
+                </nav>
+                <!-- Col 3: Horários -->
+                <div class="footer-horarios">
+                    <h4 class="footer-col-title">Horários</h4>
+                    <p data-site="business_hours" class="footer-horarios-text"></p>
+                </div>
+                <!-- Col 4: Redes Sociais + Legal -->
+                <div class="footer-social-col">
+                    <h4 class="footer-col-title">Redes Sociais</h4>
+                    <div class="footer-social-links" id="footer-social-links-copy"></div>
+                    <div class="footer-legal">
+                        <p>Site gerenciado por
+                            <a href="https://medguide.com.br" target="_blank" rel="noopener noreferrer">MedGuide</a>
+                        </p>
+                        <p id="footer-cnpj"></p>
+                        <a href="/pages/politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">
+                            Política de Privacidade
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="footer-year"></span>
+               <span data-site="site_name"></span>. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</div><!-- /#site-content -->
+
+<!-- ── Drawer backdrop ─────────────────────────────────────────── -->
+<div id="doctor-drawer-backdrop" aria-hidden="true"></div>
+
+<!-- ── Drawer lateral — Perfil do Médico ─────────────────────── -->
+<aside id="doctor-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-doctor-name">
+    <div class="drawer-header">
+        <button id="doctor-drawer-close" class="drawer-close-btn" aria-label="Fechar perfil do médico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Fechar
+        </button>
+    </div>
+    <div class="drawer-body">
+        <div class="drawer-photo">
+            <img id="drawer-doctor-img" src="assets/images/placeholder-doctor.svg" alt="">
+        </div>
+        <div class="drawer-content">
+            <div class="drawer-meta">
+                <h2 id="drawer-doctor-name" data-doctor="name"></h2>
+                <p class="drawer-crm" data-doctor="crm"></p>
+                <div id="drawer-specs"></div>
+            </div>
+
+            <div class="drawer-bio">
+                <h3>Sobre o Médico</h3>
+                <p data-doctor="bio"></p>
+            </div>
+
+            <div class="drawer-form-wrapper">
+                <div id="doctor-form-success" class="hidden" role="alert" aria-live="polite">
+                    <div class="success-icon" aria-hidden="true">✅</div>
+                    <h3>Solicitação enviada!</h3>
+                    <p>Em breve entraremos em contato para confirmar sua consulta.</p>
+                </div>
+
+                <form id="doctor-form" novalidate aria-label="Formulário de agendamento com o médico">
+                    <h3 class="drawer-form-title">Agende sua consulta</h3>
+                    <div class="form-grid">
+                        <div class="form-group form-full">
+                            <label for="doctor-form-name">Nome completo <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="doctor-form-name" name="name" class="form-control"
+                                   placeholder="Seu nome completo" required
+                                   autocomplete="name" aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-form-phone">Telefone / WhatsApp <span class="required" aria-hidden="true">*</span></label>
+                            <input type="tel" id="doctor-form-phone" name="phone" class="form-control"
+                                   placeholder="(00) 00000-0000" required
+                                   autocomplete="tel" aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-form-email">E-mail</label>
+                            <input type="email" id="doctor-form-email" name="email" class="form-control"
+                                   placeholder="seu@email.com"
+                                   autocomplete="email">
+                        </div>
+                        <div class="form-group form-full">
+                            <label for="doctor-form-message">Motivo da consulta</label>
+                            <textarea id="doctor-form-message" name="message" class="form-control"
+                                      rows="3" placeholder="Descreva brevemente o motivo ou sintomas..."></textarea>
+                        </div>
+                        <div class="form-group form-full">
+                            <div class="form-check">
+                                <input type="checkbox" id="doctor-form-privacy" name="privacy" required aria-required="true">
+                                <label for="doctor-form-privacy">
+                                    Li e aceito a
+                                    <a href="/pages/politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">
+                                        Política de Privacidade
+                                    </a>
+                                    e autorizo o contato por telefone/WhatsApp.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-submit" aria-label="Enviar solicitação de agendamento">
+                        Solicitar Agendamento
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- ── WhatsApp Flutuante ──────────────────────────────────────── -->
+<a id="whatsapp-float" href="#" class="whatsapp-float" target="_blank"
+   rel="noopener noreferrer" aria-label="Fale pelo WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+</a>
+
+<!-- Script principal — ao final do body para não bloquear renderização -->
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

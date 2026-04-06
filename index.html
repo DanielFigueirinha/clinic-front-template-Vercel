@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templates — MedGuide (Interno)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc;
+               color: #0f172a; padding: 2rem; }
+        .header { margin-bottom: 2rem; padding-bottom: 1rem;
+                  border-bottom: 2px solid #0d9488; }
+        .header h1 { font-size: 1.25rem; color: #233B56; }
+        .header p { font-size: 0.875rem; color: #64748b; margin-top: 0.25rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+                gap: 1.25rem; }
+        .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem;
+                padding: 1.25rem; }
+        .card h2 { font-size: 1rem; color: #233B56; margin-bottom: 0.25rem; }
+        .card p { font-size: 0.8125rem; color: #64748b; margin-bottom: 1rem; }
+        .card-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 0.375rem 0.875rem;
+               border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 500;
+               text-decoration: none; }
+        .btn-primary { background: #0d9488; color: #fff; }
+        .btn-outline { border: 1px solid #e2e8f0; color: #374151; }
+        .badge { display: inline-block; padding: 0.125rem 0.5rem;
+                 background: #f0fdfa; color: #0d9488; border-radius: 9999px;
+                 font-size: 0.75rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .note { font-size: 0.75rem; color: #94a3b8; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>MedGuide — Templates de Site</h1>
+        <p>Uso interno. Visualização e homologação de templates
+           antes da disponibilização para clientes.</p>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <span class="badge">template-01</span>
+            <h2>Clínica Moderna</h2>
+            <p>Layout clean com hero lateral. Ideal para clínicas gerais.</p>
+            <div class="card-links">
+                <a class="btn btn-primary"
+                   href="/template-01/?clinic=clinica-dr-carlos-presidente-prudente"
+                   target="_blank">
+                    Ver demo
+                </a>
+                <a class="btn btn-outline"
+                   href="/template-01/"
+                   target="_blank">
+                    Abrir vazio
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <span class="badge">template-02</span>
+            <h2>Prestigious</h2>
+            <p>Layout premium com navy e dourado. Ideal para clínicas de alto padrão e especialistas.</p>
+            <div class="card-links">
+                <a class="btn btn-primary"
+                   href="/template-02/?clinic=clinica-dr-carlos-presidente-prudente"
+                   target="_blank">
+                    Ver demo
+                </a>
+                <a class="btn btn-outline"
+                   href="/template-02/"
+                   target="_blank">
+                    Abrir vazio
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <span class="badge">template-03</span>
+            <h2>Asymmetric Grid</h2>
+            <p>Grade editorial assimétrica com Space Grotesk. Strip lateral, hero 3 colunas e stats bento. Moderno e geométrico.</p>
+            <div class="card-links">
+                <a class="btn btn-primary"
+                   href="/template-03/?clinic=clinica-dr-carlos-presidente-prudente"
+                   target="_blank">
+                    Ver demo
+                </a>
+                <a class="btn btn-outline"
+                   href="/template-03/"
+                   target="_blank">
+                    Abrir vazio
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <span class="badge">template-04</span>
+            <h2>Minimal Trust</h2>
+            <p>Ultra-minimalismo centrado em sinais de confiança. Plus Jakarta Sans + Outfit, trust cards flutuantes e paleta quase monocromática.</p>
+            <div class="card-links">
+                <a class="btn btn-primary"
+                   href="/template-04/?clinic=instituto-cardio-mendes"
+                   target="_blank">
+                    Ver demo
+                </a>
+                <a class="btn btn-outline"
+                   href="/template-04/"
+                   target="_blank">
+                    Abrir vazio
+                </a>
+            </div>
+        </div>
+    </div>
+    <p class="note">
+        template.medguide.com.br — acesso restrito à equipe MedGuide
+    </p>
+</body>
+</html>

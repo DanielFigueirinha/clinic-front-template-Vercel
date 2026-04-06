@@ -1,0 +1,15 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - |
+          echo "window.ENV = {
+            API_URL: '${API_URL}'
+          };" > assets/js/config/env.js
+  artifacts:
+    baseDirectory: /
+    files:
+      - '**/*'
+  cache:
+    paths: []
